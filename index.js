@@ -48,6 +48,34 @@ app.get("/math/rectangle/:width/:height", (req, res) => {
 });
 
 //TODO3
+app.get("/math/power/:base/:exponent", (req, res) => {
+  const base = Number(req.params.base);
+  const exponent = Number(req.params.exponent);
+  const includeRoot = req.query.root === "true";
+
+  if (
+    !Number.isFinite(base) ||
+    !Number.isFinite(exponent) ||
+    (includeRoot && base < 0)
+  ) {
+    return res.status(400).json({
+      error: "Invalid input",
+    });
+  }
+
+  const result = base ** exponent;
+
+  if (includeRoot) {
+    return res.json({
+      result,
+      root: Math.sqrt(base),
+    });
+  }
+
+  return res.json({
+    result,
+  });
+});
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
